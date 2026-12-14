@@ -97,8 +97,8 @@ importers:
         specifier: ^13.0.1
         version: 13.0.1(browserslist@4.29.6)(postcss@8.5.35)
       postcss-sort-media-queries:
-        specifier: ^6.7.1
-        version: 6.7.1(postcss@8.5.35)
+        specifier: ^6.7.2
+        version: 6.7.2(postcss@8.5.35)
       preact:
         specifier: ^11.3.0
         version: 11.3.0
@@ -1019,8 +1019,8 @@ packages:
       browserslist: '>= 4'
       postcss: '>= 8'
 
-  postcss-sort-media-queries@6.7.1:
-    resolution: {integrity: sha512-NU+cVdLaPMYspggR6JSpk7YdAoRY9Y9jNacHRjA/5vJ0iP6/Stgg2FV82IVnryTQKbtp7B5cQ33KrWbVe07VSQ==}
+  postcss-sort-media-queries@6.7.2:
+    resolution: {integrity: sha512-t47JjdCvp1G+tIBVpm3QoeP1yIX5H8mO0vN1RUpFyBKBUiqmW+3e/rnFu1ixY7xkUsHbA6AxBim8isAMpCw8fg==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       postcss: ^8.5.21
@@ -1808,7 +1808,7 @@ snapshots:
       postcss-browser-comments: 6.0.2(browserslist@4.29.6)(postcss@8.5.35)
       sanitize.css: 13.0.0
 
-  postcss-sort-media-queries@6.7.1(postcss@8.5.35):
+  postcss-sort-media-queries@6.7.2(postcss@8.5.35):
     dependencies:
       postcss: 8.5.35
       sort-css-media-queries: 3.0.5
