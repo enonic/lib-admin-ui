@@ -60,7 +60,7 @@
     "less": "^4.9.1",
     "lucide-react": "^1.90.0",
     "postcss-normalize": "^13.0.1",
-    "postcss-sort-media-queries": "^6.7.1",
+    "postcss-sort-media-queries": "^6.7.2",
     "preact": "^11.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
