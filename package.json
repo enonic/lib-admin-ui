@@ -22,7 +22,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@enonic/ui-types": "^0.7.0",
+    "@enonic/ui-types": "^0.8.0",
     "dayjs": "^1.11.23",
     "dompurify": "~3.5.1",
     "fine-uploader": "^5.16.2",
@@ -35,17 +35,17 @@
     "q": "^1.5.1"
   },
   "peerDependencies": {
-    "@enonic/input-types": "^0.7.0",
+    "@enonic/input-types": "^0.8.0",
     "@enonic/ui": "^1.7.1",
-    "@enonic/ui-utils": "^0.7.0",
+    "@enonic/ui-utils": "^0.8.0",
     "lucide-react": ">=0.500.0",
     "preact": "^11.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "~2.6.10",
-    "@enonic/input-types": "^0.7.0",
+    "@enonic/input-types": "^0.8.0",
     "@enonic/ui": "^1.7.1",
-    "@enonic/ui-utils": "^0.7.0",
+    "@enonic/ui-utils": "^0.8.0",
     "@types/jquery": "^3.5.33",
     "@types/jqueryui": "^1.12.26",
     "@types/mousetrap": "^1.6.15",
