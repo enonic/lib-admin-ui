@@ -199,7 +199,7 @@ export const InputFieldResolved = ({
     const defaultValue = useMemo((): Value => {
         // biome-ignore lint/complexity/useLiteralKeys: 'default' is a reserved word
         const raw = input.getInputTypeConfig()?.['default']?.[0]?.value;
-        if (raw == null) return descriptor.getValueType().newNullValue();
+        if (raw == null) return descriptor.createInitialValue?.(input) ?? descriptor.getValueType().newNullValue();
         const value = descriptor.createDefaultValue(raw);
         if (value.isNull()) return descriptor.getValueType().newNullValue();
         if (descriptor.validate(value, config).length > 0) return descriptor.getValueType().newNullValue();

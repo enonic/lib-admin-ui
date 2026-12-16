@@ -433,6 +433,46 @@ describe('InputField', () => {
         expect(propertySet.getPropertyArray('testField')?.getSize()).toBe(0);
     });
 
+    it('uses the initial value of the type when the schema has no default', () => {
+        const component: InputTypeComponent = () => null;
+        const descriptor = makeDescriptor();
+        const initialValue = ValueTypes.STRING.newValue('initial');
+        descriptor.createInitialValue = () => initialValue;
+        const definition = {mode: 'single' as const, descriptor, component};
+        const input = makeInput('Checkbox');
+        const propertySet = new PropertyTree().getRoot();
+
+        InputFieldResolved({input, propertySet, enabled: true, definition});
+
+        expect(mocks.useOccurrenceManager).toHaveBeenLastCalledWith(
+            expect.objectContaining({defaultValue: initialValue}),
+        );
+    });
+
+    it('uses the configured default instead of the initial value of the type', () => {
+        const component: InputTypeComponent = () => null;
+        const descriptor = makeDescriptor();
+        const configuredDefault = ValueTypes.STRING.newValue('configured');
+        descriptor.createDefaultValue = () => configuredDefault;
+        descriptor.createInitialValue = () => ValueTypes.STRING.newValue('initial');
+        const definition = {mode: 'single' as const, descriptor, component};
+        const input = new InputBuilder()
+            .setName('testField')
+            .setInputType(new InputTypeName('Checkbox', false))
+            .setLabel('Test')
+            .setOccurrences(Occurrences.minmax(0, 1))
+            .setHelpText('')
+            .setInputTypeConfig({default: [{value: 'configured'}]})
+            .build();
+        const propertySet = new PropertyTree().getRoot();
+
+        InputFieldResolved({input, propertySet, enabled: true, definition});
+
+        expect(mocks.useOccurrenceManager).toHaveBeenLastCalledWith(
+            expect.objectContaining({defaultValue: configuredDefault}),
+        );
+    });
+
     it('does not re-inject stale values into a server-replaced (shorter) PropertyArray', () => {
         const component: SelfManagedInputTypeComponent = () => null;
         const descriptor = makeDescriptor();

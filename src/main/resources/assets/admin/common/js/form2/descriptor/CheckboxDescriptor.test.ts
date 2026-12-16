@@ -1,6 +1,9 @@
 import {describe, expect, it} from 'vitest';
 import {Value} from '../../data/Value';
 import {ValueTypes} from '../../data/ValueTypes';
+import {type Input, InputBuilder} from '../../form/Input';
+import {InputTypeName} from '../../form/InputTypeName';
+import {Occurrences} from '../../form/Occurrences';
 import {CheckboxDescriptor} from './CheckboxDescriptor';
 import type {CheckboxConfig} from './InputTypeConfig';
 
@@ -65,6 +68,31 @@ describe('CheckboxDescriptor', () => {
         it('returns false for empty string', () => {
             const value = CheckboxDescriptor.createDefaultValue('');
             expect(value.getBoolean()).toBe(false);
+        });
+    });
+
+    describe('createInitialValue', () => {
+        function makeInput(minimum: number): Input {
+            return new InputBuilder()
+                .setName('testField')
+                .setInputType(new InputTypeName('Checkbox', false))
+                .setLabel('Test')
+                .setOccurrences(Occurrences.minmax(minimum, 1))
+                .setHelpText('')
+                .setInputTypeConfig({})
+                .build();
+        }
+
+        it('returns false for a checkbox that is not required', () => {
+            const value = CheckboxDescriptor.createInitialValue?.(makeInput(0));
+            expect(value?.isNull()).toBe(false);
+            expect(value?.getBoolean()).toBe(false);
+        });
+
+        it('returns null for a required checkbox', () => {
+            const value = CheckboxDescriptor.createInitialValue?.(makeInput(1));
+            expect(value?.isNull()).toBe(true);
+            expect(value?.getType()).toBe(ValueTypes.BOOLEAN);
         });
     });
 
