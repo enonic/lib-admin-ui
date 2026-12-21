@@ -1,6 +1,6 @@
 import type {Value} from '../../data/Value';
 import type {ValueType} from '../../data/ValueType';
-import type {RawInputConfig} from '../../form/Input';
+import type {Input, RawInputConfig} from '../../form/Input';
 import type {InputTypeConfig} from './InputTypeConfig';
 import type {ValidationResult} from './ValidationResult';
 
@@ -24,6 +24,12 @@ export type InputTypeDescriptor<C extends InputTypeConfig = InputTypeConfig> = {
 
     /** Create a typed default Value from the raw default config value. */
     createDefaultValue(raw: unknown): Value;
+
+    /**
+     * The value a new occurrence starts with when the schema has no default.
+     * A type without this method starts with a null value.
+     */
+    createInitialValue?(input: Input): Value;
 
     /**
      * Validate a single value.
