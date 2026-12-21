@@ -62,7 +62,7 @@
     "postcss-normalize": "^13.0.1",
     "postcss-sort-media-queries": "^6.7.2",
     "preact": "^11.3.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.4"
   },
   "browserslist": [
